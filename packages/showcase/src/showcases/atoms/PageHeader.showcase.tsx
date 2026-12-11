@@ -6,9 +6,10 @@ export const meta = { name: 'PageHeader', category: 'atoms', order: 40 } as cons
 
 export default function Demo() {
   return (
-    <ShowcaseSection title="Title, description, actions">
+    <ShowcaseSection title="Eyebrow, title, description, actions">
       <div className="w-full">
         <PageHeader
+          eyebrow="Thursday, Dec 11"
           title="Workout history"
           description="Review and filter your past sessions."
           actions={<Button leftIcon={<Plus className="h-5 w-5" />}>New</Button>}

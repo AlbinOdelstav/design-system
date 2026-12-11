@@ -1,10 +1,21 @@
+import { Flame } from 'lucide-react';
 import { Badge } from '@albin/ui';
 import { ShowcaseSection } from '../../components/ShowcaseSection';
 import { PropRow } from '../../components/PropRow';
 
 export const meta = { name: 'Badge', category: 'atoms', order: 8 } as const;
 
-const VARIANTS = ['primary', 'secondary', 'success', 'warning', 'danger', 'neutral'] as const;
+const VARIANTS = [
+  'primary',
+  'secondary',
+  'success',
+  'warning',
+  'danger',
+  'neutral',
+  'accent',
+  'solid',
+  'outline',
+] as const;
 
 export default function Demo() {
   return (
@@ -15,6 +26,19 @@ export default function Demo() {
             <Badge variant={v}>{v}</Badge>
           </PropRow>
         ))}
+      </ShowcaseSection>
+      <ShowcaseSection title="Dot & icon">
+        <PropRow label="dot">
+          <Badge variant="success" dot>
+            Done today
+          </Badge>
+        </PropRow>
+        <PropRow label="icon">
+          <Badge variant="accent">
+            <Flame />
+            12 days
+          </Badge>
+        </PropRow>
       </ShowcaseSection>
       <ShowcaseSection title="Sizes">
         <PropRow label="sm">

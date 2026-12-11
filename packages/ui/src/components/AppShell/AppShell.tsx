@@ -35,8 +35,8 @@ export function AppShell({
       )}
 
       <div className="flex min-w-0 flex-1 flex-col">
-        {topBar && <div className="md:hidden">{topBar}</div>}
-        <main id={mainId} className="flex-1 pb-16 md:pb-0">
+        {topBar && <div className="sticky top-0 z-30 md:hidden">{topBar}</div>}
+        <main id={mainId} className="flex-1 pb-[calc(4rem+env(safe-area-inset-bottom))] md:pb-0">
           {children}
         </main>
         {bottomNav && (

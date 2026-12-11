@@ -4,8 +4,12 @@
  */
 export {
   colors,
+  colorsDark,
   radius,
   shadow,
+  shadowDark,
+  gradient,
+  gradientDark,
   fontFamily,
   fontSize,
   fontWeight,
@@ -15,6 +19,7 @@ export {
   borderWidth,
   tokens,
   cssVarName,
+  themeVars,
 } from './tokens.data.mjs';
 
 export type { TokenCategory } from './tokens.data.mjs';

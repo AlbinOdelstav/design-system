@@ -3,7 +3,7 @@
 // lib + tokens
 export { cn } from './lib/cn';
 export { cssVar, cssVarName } from './tokens/css-var-name';
-export { tokens } from './tokens/tokens';
+export { tokens, themeVars } from './tokens/tokens';
 export type { TokenCategory } from './tokens/tokens';
 
 // --- Layout / Shell ---
@@ -66,7 +66,22 @@ export type { BadgeProps } from './components/Badge/Badge';
 export { Avatar } from './components/Avatar/Avatar';
 export type { AvatarProps } from './components/Avatar/Avatar';
 export { Stat, StatLabel, StatValue, StatDelta } from './components/Stat/Stat';
-export type { StatDeltaProps } from './components/Stat/Stat';
+export type { StatDeltaProps, StatValueProps } from './components/Stat/Stat';
+export { StatTile } from './components/StatTile/StatTile';
+export type { StatTileProps } from './components/StatTile/StatTile';
+export { StreakBadge } from './components/StreakBadge/StreakBadge';
+export type { StreakBadgeProps } from './components/StreakBadge/StreakBadge';
+export { CalendarGrid, CalendarLegend } from './components/CalendarGrid/CalendarGrid';
+export type {
+  CalendarGridProps,
+  CalendarLegendProps,
+  CalendarDay,
+  CalendarDayStatus,
+} from './components/CalendarGrid/CalendarGrid';
+export { Sparkline } from './components/Sparkline/Sparkline';
+export type { SparklineProps } from './components/Sparkline/Sparkline';
+export { BarChart } from './components/BarChart/BarChart';
+export type { BarChartProps, BarDatum } from './components/BarChart/BarChart';
 export { List } from './components/List/List';
 export type { ListProps } from './components/List/List';
 export { ListItem } from './components/ListItem/ListItem';
@@ -97,6 +112,8 @@ export { EmptyState } from './components/EmptyState/EmptyState';
 export type { EmptyStateProps } from './components/EmptyState/EmptyState';
 export { ErrorState } from './components/ErrorState/ErrorState';
 export type { ErrorStateProps } from './components/ErrorState/ErrorState';
+export { Confetti } from './components/Confetti/Confetti';
+export type { ConfettiProps } from './components/Confetti/Confetti';
 
 // --- Navigation ---
 export { Tabs, TabList, Tab, TabPanel } from './components/Tabs/Tabs';

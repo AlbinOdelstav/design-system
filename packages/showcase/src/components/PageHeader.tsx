@@ -6,7 +6,7 @@ export interface PageHeaderProps {
 /** Header above each showcase page. */
 export function PageHeader({ category, name }: PageHeaderProps) {
   return (
-    <div className="border-b border-border-subtle pb-4">
+    <div className="min-w-0 flex-1 border-b border-border-subtle pb-4">
       <p className="text-overline font-semibold uppercase tracking-wide text-text-subtle">
         {category}
       </p>

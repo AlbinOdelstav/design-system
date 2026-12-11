@@ -1,6 +1,6 @@
 import { clsx, type ClassValue } from 'clsx';
 import { extendTailwindMerge } from 'tailwind-merge';
-import { fontSize } from '../tokens/tokens.data.mjs';
+import { fontSize, letterSpacing, shadow, fontFamily } from '../tokens/tokens.data.mjs';
 
 /**
  * Our design tokens use custom names for font sizes (`text-label`, `text-h2`,
@@ -9,12 +9,16 @@ import { fontSize } from '../tokens/tokens.data.mjs';
  * color, so it treats e.g. `text-label` and `text-primary-fg` as conflicting
  * and silently drops one — which strips button text colors. Registering our
  * font-size token names in the `font-size` group makes them resolve correctly,
- * leaving color classes intact.
+ * leaving color classes intact. Same for custom shadow, tracking and
+ * font-family names so overrides (e.g. `shadow-none`) replace them.
  */
 const twMerge = extendTailwindMerge({
   extend: {
     classGroups: {
       'font-size': [{ text: Object.keys(fontSize) }],
+      'font-family': [{ font: Object.keys(fontFamily) }],
+      tracking: [{ tracking: Object.keys(letterSpacing) }],
+      shadow: [{ shadow: Object.keys(shadow) }],
     },
   },
 });

@@ -1,7 +1,7 @@
 import { cva, type VariantProps } from 'class-variance-authority';
 import { cn } from '../../lib/cn';
 
-const track = cva('w-full overflow-hidden rounded-full bg-bg-subtle', {
+const track = cva('w-full overflow-hidden rounded-full bg-border-subtle', {
   variants: {
     size: {
       sm: 'h-1',
@@ -12,13 +12,15 @@ const track = cva('w-full overflow-hidden rounded-full bg-bg-subtle', {
   defaultVariants: { size: 'md' },
 });
 
-const fill = cva('h-full rounded-full transition-[width] duration-normal ease-out', {
+const fill = cva('h-full rounded-full transition-[width] duration-slower ease-emphasized', {
   variants: {
     tone: {
       primary: 'bg-primary',
       success: 'bg-success',
       warning: 'bg-warning',
       danger: 'bg-danger',
+      accent: 'bg-accent-bright bg-gradient-accent',
+      gradient: 'bg-primary bg-gradient-primary',
     },
   },
   defaultVariants: { tone: 'primary' },

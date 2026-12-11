@@ -8,19 +8,21 @@ export interface TopBarProps extends Omit<React.HTMLAttributes<HTMLElement>, 'ti
   right?: React.ReactNode;
 }
 
-/** Mobile top app bar with leading / title / trailing slots. */
+/** Mobile top app bar (translucent glass) with leading / title / trailing slots. */
 export function TopBar({ title, left, right, className, children, ...props }: TopBarProps) {
   return (
     <header
       className={cn(
-        'flex h-14 items-center gap-2 border-b border-border-subtle bg-surface px-4',
+        'surface-glass flex h-[calc(3.5rem+env(safe-area-inset-top))] items-center gap-2 border-b border-border-subtle px-4 pt-[env(safe-area-inset-top)]',
         className,
       )}
       {...props}
     >
       {left && <div className="flex shrink-0 items-center">{left}</div>}
       <div className="min-w-0 flex-1">
-        {title && <div className="truncate text-h4 font-semibold text-text">{title}</div>}
+        {title && (
+          <div className="truncate text-h4 font-bold tracking-tight text-text">{title}</div>
+        )}
         {children}
       </div>
       {right && <div className="flex shrink-0 items-center gap-1">{right}</div>}

@@ -1,4 +1,4 @@
-import { Plus } from 'lucide-react';
+import { Check, Flame, Plus } from 'lucide-react';
 import { Button } from '@albin/ui';
 import { ShowcaseSection } from '../../components/ShowcaseSection';
 import { PropRow } from '../../components/PropRow';
@@ -24,6 +24,16 @@ export default function Demo() {
         <PropRow label="danger">
           <Button variant="danger">Danger</Button>
         </PropRow>
+        <PropRow label="accent">
+          <Button variant="accent" leftIcon={<Flame className="h-5 w-5" />}>
+            Keep the streak
+          </Button>
+        </PropRow>
+        <PropRow label="success">
+          <Button variant="success" leftIcon={<Check className="h-5 w-5" />}>
+            Mark done
+          </Button>
+        </PropRow>
       </ShowcaseSection>
 
       <ShowcaseSection title="Sizes">
@@ -35,6 +45,9 @@ export default function Demo() {
         </PropRow>
         <PropRow label="lg">
           <Button size="lg">Large</Button>
+        </PropRow>
+        <PropRow label="xl">
+          <Button size="xl">Hero CTA</Button>
         </PropRow>
       </ShowcaseSection>
 

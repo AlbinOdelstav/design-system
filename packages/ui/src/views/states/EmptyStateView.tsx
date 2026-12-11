@@ -22,6 +22,7 @@ export function EmptyStateView({
     <DemoAppShell active="dashboard">
       <div className="flex min-h-[70vh] items-center justify-center px-4">
         <EmptyState
+          framed={false}
           illustration={<ShellMark size={128} className="text-primary" />}
           heading={heading}
           description={description}
