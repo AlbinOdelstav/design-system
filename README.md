@@ -106,6 +106,23 @@ No registry edits needed — the showcase discovers `*.showcase.tsx` via
 3. Add `packages/showcase/src/showcases/views/<Name>View.showcase.tsx` with
    `category: 'views'`.
 
+### Preset carries the tokens, themes and fonts
+
+- **The Tailwind preset emits every token variable** into Tailwind's base layer
+  (`:root` for light, plus dark overrides). An app that uses the preset gets the
+  current token values without importing `styles.css` or copying a `:root` block.
+- **Dark mode is opt-in**: set `data-theme="dark"` on `<html>` (or on any
+  element, for a dark section), or `data-theme="system"` to follow the OS.
+- **Font**: Inter Variable (with optical sizing) is self-hosted through
+  `@fontsource-variable/inter`. `base.css` imports it. An app that does not import
+  `base.css` should `npm i @fontsource-variable/inter` and
+  `import '@fontsource-variable/inter/opsz.css'` in its entry file. The token font
+  stack also names plain `"Inter"`, so a Google Fonts `<link>` works too.
+- Extra utilities from the preset: `numeric` (tabular, open digits, tight
+  tracking for big numbers), `surface-glass` (translucent blurred bar),
+  `bg-gradient-{primary,accent,success,surface,glow}` and the animations
+  `animate-{fade-in-up,pop,shimmer,glow-pulse,grow-y,reveal-x,confetti}`.
+
 ## Consuming `@albin/ui` from a future fitness app
 
 > **Step 0 — build the library first.** A `file:` consumer resolves against

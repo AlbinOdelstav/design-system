@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { ToastProvider } from '@albin/ui';
+import { Button, ToastProvider } from '@albin/ui';
 import { Sidebar } from './components/Sidebar';
 import { PageHeader } from './components/PageHeader';
 import { entries, findEntry } from './registry';
@@ -24,6 +24,14 @@ export function App() {
 
   const entry = findEntry(slug) ?? entries[0];
 
+  const [theme, setTheme] = useState<'light' | 'dark'>(() =>
+    window.localStorage.getItem('showcase-theme') === 'dark' ? 'dark' : 'light',
+  );
+  useEffect(() => {
+    document.documentElement.dataset.theme = theme;
+    window.localStorage.setItem('showcase-theme', theme);
+  }, [theme]);
+
   return (
     <ToastProvider>
       <div className="flex min-h-screen w-full bg-bg-base text-text">
@@ -33,7 +41,16 @@ export function App() {
         <main className="min-w-0 flex-1">
           {entry ? (
             <div className="mx-auto flex max-w-6xl flex-col gap-8 p-6 md:p-10">
-              <PageHeader category={entry.category} name={entry.name} />
+              <div className="flex items-start justify-between gap-4">
+                <PageHeader category={entry.category} name={entry.name} />
+                <Button
+                  variant="outline"
+                  size="sm"
+                  onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
+                >
+                  {theme === 'dark' ? 'Light mode' : 'Dark mode'}
+                </Button>
+              </div>
               <entry.Component />
             </div>
           ) : (

@@ -1,5 +1,9 @@
-/* Generated CSS custom properties (:root token variables). Must precede other
-   statements per the CSS spec, so it comes before the @tailwind directives. */
+/* Inter (variable, with optical sizing so large numbers get the tighter
+   display cut automatically). Self-hosted via @fontsource-variable/inter. */
+@import '@fontsource-variable/inter/opsz.css';
+
+/* Generated CSS custom properties (:root token variables + dark theme). Must
+   precede other statements per the CSS spec, so it comes before @tailwind. */
 @import './styles.css';
 
 @tailwind base;
@@ -17,6 +21,14 @@
     color: var(--color-text);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    font-optical-sizing: auto;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background-color: var(--color-primary-subtle);
+    color: var(--color-primary-subtle-fg);
   }
 }
 

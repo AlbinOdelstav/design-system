@@ -1,14 +1,14 @@
 import { cva, type VariantProps } from 'class-variance-authority';
 import { cn } from '../../lib/cn';
 
-const heading = cva('font-semibold text-text', {
+const heading = cva('font-display font-semibold text-text', {
   variants: {
     size: {
-      display: 'text-display font-bold tracking-tight',
-      1: 'text-h1 font-bold tracking-tight',
-      2: 'text-h2 tracking-tight',
-      3: 'text-h3',
-      4: 'text-h4',
+      display: 'text-display font-extrabold tracking-tighter',
+      1: 'text-h1 font-bold tracking-tighter',
+      2: 'text-h2 font-bold tracking-tight',
+      3: 'text-h3 tracking-tight',
+      4: 'text-h4 tracking-snug',
     },
   },
   defaultVariants: {
